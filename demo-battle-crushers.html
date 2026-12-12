@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a101c">
+<title>Battle Crushers · Small Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0a101c;--panel:#121b2b;--line:#27354b;--text:#eef4ff;--muted:#a1b0c7;--blue:#83bdff;--red:#fda5a9;--gold:#e5b97b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152440,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.4;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #f2c98c;outline-offset:3px}button:disabled{cursor:default}main{max-width:500px;margin:auto;padding:16px 13px 22px}.top{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:800;text-transform:uppercase}.title{font-size:23px;letter-spacing:-.6px;font-weight:850;margin:3px 0 0}.demo-label{font-size:10px;letter-spacing:1px;border:1px solid #6c614d;border-radius:20px;color:#ebc995;padding:5px 8px;margin-left:7px;vertical-align:middle;white-space:nowrap}.icon-button{width:43px;height:43px;display:grid;place-items:center;background:#162237;border:1px solid #324360;border-radius:12px}.icon-button svg{width:20px;height:20px}.objective{margin:0 0 12px;font-size:13px;color:#b4c4db}.objective strong{color:#f0f4fd;font-weight:650}.status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#111b2c;margin-bottom:10px;min-height:43px}.turn{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:750}.dot{width:7px;height:7px;background:var(--blue);border-radius:50%;box-shadow:0 0 10px #55a0fa50}.dot.red{background:var(--red);box-shadow:0 0 10px #f2839050}.count{font-size:11px;letter-spacing:.4px;color:#b4c3d8}.board-wrap{position:relative;isolation:isolate;padding:6px;border:1px solid #3b4e6c;border-radius:15px;background:#0c1627;box-shadow:0 16px 35px #0004}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;aspect-ratio:1}.tile{position:relative;border:1px solid #2b344b;border-radius:6px;background:linear-gradient(145deg,#21253c,#151724);padding:0;display:grid;place-items:center;aspect-ratio:1;min-width:0;touch-action:manipulation;overflow:visible}.tile:nth-child(12n+2),.tile:nth-child(12n+4),.tile:nth-child(12n+6),.tile:nth-child(12n+7),.tile:nth-child(12n+9),.tile:nth-child(12n+11){background:linear-gradient(145deg,#1b2336,#141b2c)}.tile.available{border-color:#648fc8;background:linear-gradient(145deg,#1e3b5f,#152b46)}.tile.available:after{content:"";width:8px;height:8px;border-radius:50%;background:#a9d1ff;box-shadow:0 0 12px #72b5f333}.tile.selected{border-color:#d0e8ff;box-shadow:inset 0 0 0 1px #8bbcf5,0 0 0 1px #8bbcf550;z-index:1}.tile.target{border-color:#ffc1a0;box-shadow:inset 0 0 0 2px #df7e72;background:#492a36}.tile.target:after{content:"";position:absolute;inset:4px;border:1px dashed #ffcaac;border-radius:50%;pointer-events:none}.tile.last-move{border-bottom-color:#91bdfb}.tile.enemy-action{border-bottom-color:#e6a2a2}.tile.goal:before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;top:4px;right:4px;background:#e7c68b}.piece{width:95%;height:95%;display:block;pointer-events:none;filter:drop-shadow(0 2px 3px #0004)}.coordinate{position:absolute;left:3px;bottom:2px;font-size:8px;color:#5d6d85;pointer-events:none}.board-wrap.busy .tile{cursor:wait}.beam{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;z-index:3;overflow:visible}.beam line{stroke-dasharray:900;stroke-dashoffset:900;animation:arrow .48s ease-out forwards}.beam .line{stroke-width:3;stroke-linecap:round}.beam .glow{stroke-width:11;opacity:.24}.beam circle{animation:impact .45s ease-out forwards;transform-origin:center;transform-box:fill-box}@keyframes arrow{20%,65%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes impact{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.message{margin-top:11px;min-height:58px;background:#121e30;border:1px solid #2a3a53;border-radius:12px;padding:10px 12px}.message strong{display:block;font-size:13px;color:#e4efff;margin-bottom:3px}.message p{margin:0;font-size:12px;color:#abbdd5;line-height:1.45}.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 2px 13px;font-size:10px;color:#9caec8}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%;background:#a9d1ff;display:inline-block}.legend .shot{background:#ffc1a0}.legend .goalmark{background:#e7c68b}.actions{display:flex;gap:9px;margin-bottom:13px}.action{border:1px solid #32435f;background:#17243a;border-radius:11px;padding:10px 12px;min-height:43px;font-size:12px;font-weight:700}.action:disabled{opacity:.48}.actions .action{flex:1}.rules{border-top:1px solid #24334a;padding-top:10px}.rules summary{cursor:pointer;color:#b9c7da;font-size:12px;font-weight:650;padding:4px 0}.rule-list{display:grid;gap:8px;margin:10px 0 13px}.rule{display:flex;gap:10px;align-items:center;color:#a8b9d1;font-size:11px}.rule strong{color:#e2ebf8}.mini-piece{flex:0 0 36px;width:36px;height:36px}.scope{font-size:10px;line-height:1.55;color:#8595ac;margin:10px 0 0}.results{position:absolute;z-index:5;inset:0;background:#07101ddd;backdrop-filter:blur(6px);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px}.results[hidden]{display:none}.result-card{max-width:310px}.result-icon{width:65px;height:65px;margin:0 auto 5px}.result-kicker{font-size:10px;letter-spacing:2px;font-weight:750;color:#e7c68b}.result-card h2{font-size:27px;line-height:1.1;letter-spacing:-.5px;margin:9px 0}.result-card p{font-size:13px;color:#b8c6db;margin:0 0 15px}.primary{min-height:44px;border:1px solid #8cc6ff;background:linear-gradient(135deg,#b2d9ff,#71acfb);color:#0b1b30;font-weight:800;border-radius:11px;padding:11px 23px;font-size:13px}.result-foot{margin-top:10px;font-size:10px;color:#91a3bb}.nudge{animation:nudge .25s ease-out}@keyframes nudge{50%{transform:translateY(-2px)}}@media(max-width:375px){main{padding:12px 10px 16px}.title{font-size:21px}.demo-label{font-size:9px;padding:4px 6px}.board{gap:3px}.objective{font-size:12px}.message{min-height:62px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.beam{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">Copper Haven Studios</div><h1 class="title">Battle Crushers <span class="demo-label">DEMO</span></h1></div><button class="icon-button" id="restart" type="button" title="Restart demo" aria-label="Restart demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<p class="objective"><strong>Hit the red Princess. Protect your own.</strong><br>A small tactical match with 12 moves to make your shot.</p>
+<div class="status"><span class="turn"><span class="dot" id="turnDot"></span><span id="turnText">Your turn · Blue</span></span><span class="count" id="count">MOVE 0 / 12</span></div>
+<div class="board-wrap" id="boardWrap"><div class="board" id="board" role="grid" aria-label="Battle Crushers six by six demo board" aria-rowcount="6" aria-colcount="6"></div><svg class="beam" id="beam" viewBox="0 0 600 600" aria-hidden="true"></svg><section class="results" id="results" role="dialog" aria-labelledby="resultTitle" hidden><div class="result-card"><div class="result-icon" id="resultIcon"></div><div class="result-kicker">SMALL DEMO</div><h2 id="resultTitle">Demo complete</h2><p id="resultText"></p><button class="primary" id="playAgain" type="button">Play again</button><div class="result-foot">Full game coming soon.</div></div></section></div>
+<div class="message" aria-live="polite" aria-atomic="true"><strong id="messageTitle">Your Attacker is selected</strong><p id="messageText">Tap a blue square to move. Line up a red target 2–3 squares away to shoot.</p></div>
+<div class="legend" aria-label="Board legend"><span><i></i>Move here</span><span><i class="shot"></i>Shoot target</span><span><i class="goalmark"></i>Princess</span></div>
+<div class="actions"><button class="action" id="hold" type="button">Hold position</button><button class="action" id="hint" type="button">How to play</button></div>
+<details class="rules" id="rules"><summary>Your three pieces</summary><div class="rule-list"><div class="rule"><span class="mini-piece" id="ruleAttacker"></span><span><strong>Attacker</strong><br>Moves 1 square in any direction. Shoots 2–3 squares in a straight or diagonal line. Any piece in the way blocks the shot.</span></div><div class="rule"><span class="mini-piece" id="ruleSkipper"></span><span><strong>Skipper</strong><br>Moves 1 square in any direction, or jumps exactly 2 squares horizontally or vertically. It can jump over pieces.</span></div><div class="rule"><span class="mini-piece" id="rulePrincess"></span><span><strong>Princess</strong><br>Moves 1 square horizontally or vertically. Keep her out of the enemy Attacker’s line of fire.</span></div></div></details>
+<p class="scope">Simplified browser demo: a 6 × 6 board, 3 pieces per side and alternating turns with a practice AI. Move into empty squares; only Attackers shoot here. Spells, equipment, guards and simultaneous planning are left out. This demo resets when you leave.</p>
+<noscript><p>This small demo needs JavaScript to play.</p></noscript>
+</main>
+<script>
+'use strict';
+/* RULES-BEGIN: source getMoves + V24 empty destinations / Arrowhead rays, scoped to this small demo. */
+const BattleRules = (() => {
+ const SIZE=6, LIMIT=12;
+ const AROUND=[[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+ const CARDINAL=[[0,1],[0,-1],[1,0],[-1,0]];
+ function initial(){return {turn:'blue',moves:0,ended:null,units:[
+  {id:'bp',team:'blue',type:'princess',x:3,y:5},
+  {id:'ba',team:'blue',type:'attacker',x:1,y:5},
+  {id:'bs',team:'blue',type:'skipper',x:4,y:4},
+  {id:'rp',team:'red',type:'princess',x:2,y:0},
+  {id:'ra',team:'red',type:'attacker',x:4,y:0},
+  {id:'rn',team:'red',type:'normie',x:2,y:1}
+ ],last:null};}
+ function at(units,x,y){return units.find(u=>u.x===x&&u.y===y);}
+ function moves(units,u){
+  if(!u)return [];
+  const dirs=u.type==='princess'?CARDINAL:u.type==='skipper'?AROUND.concat([[0,2],[0,-2],[2,0],[-2,0]]):AROUND;
+  return dirs.map(([dx,dy])=>({kind:'move',id:u.id,x:u.x+dx,y:u.y+dy})).filter(t=>t.x>=0&&t.x<SIZE&&t.y>=0&&t.y<SIZE&&!at(units,t.x,t.y));
+ }
+ function shots(units,u){
+  if(!u||u.type!=='attacker')return [];
+  const out=[];
+  for(const [dx,dy] of AROUND)for(let d=1;d<=3;d++){
+   const x=u.x+dx*d,y=u.y+dy*d;
+   if(x<0||x>=SIZE||y<0||y>=SIZE)break;
+   const target=at(units,x,y);
+   if(target){if(d>=2&&target.team!==u.team)out.push({kind:'shot',id:u.id,x,y,target:target.id});break;}
+  }
+  return out;
+ }
+ function actions(state,team=state.turn){return state.units.filter(u=>u.team===team).flatMap(u=>moves(state.units,u).concat(shots(state.units,u)));}
+ function finish(state){
+  if(!state.units.some(u=>u.id==='bp'))state.ended='princess-lost';
+  else if(!state.units.some(u=>u.id==='rp'))state.ended='won';
+  else if(!state.units.some(u=>u.id==='ba'))state.ended='attacker-lost';
+  else if(state.moves>=LIMIT&&state.turn==='blue')state.ended='limit';
+ }
+ function apply(state,action){
+  if(state.ended||!action)return false;
+  const team=state.turn;
+  if(action.kind==='hold'){
+   if(team==='blue')state.moves++;
+   state.last={kind:'hold',team};state.turn=team==='blue'?'red':'blue';finish(state);return true;
+  }
+  const u=state.units.find(p=>p.id===action.id&&p.team===team);
+  if(!u)return false;
+  const legal=(action.kind==='shot'?shots(state.units,u):action.kind==='move'?moves(state.units,u):[]).find(t=>t.x===action.x&&t.y===action.y);
+  if(!legal)return false;
+  const from={x:u.x,y:u.y};
+  let victim=null;
+  if(legal.kind==='shot'){
+   victim=at(state.units,legal.x,legal.y);
+   state.units=state.units.filter(p=>p.id!==victim.id);
+  }else{u.x=legal.x;u.y=legal.y;}
+  state.last={kind:legal.kind,team,type:u.type,id:u.id,from,to:{x:legal.x,y:legal.y},victim:victim?{...victim}:null};
+  if(team==='blue')state.moves++;
+  state.turn=team==='blue'?'red':'blue';finish(state);return true;
+ }
+ function chooseAI(state){
+  const options=actions(state,'red');
+  if(!options.length)return {kind:'hold'};
+  const bluePrincess=state.units.find(u=>u.id==='bp');
+  const blueAttacker=state.units.find(u=>u.id==='ba');
+  const redPrincess=state.units.find(u=>u.id==='rp');
+  const currentThreat=blueAttacker?shots(state.units,blueAttacker).some(a=>a.target==='rp'):false;
+  let chosen=options[0],highest=-Infinity;
+  for(let i=0;i<options.length;i++){
+   const a=options[i],u=state.units.find(p=>p.id===a.id);
+   let value;
+   if(a.kind==='shot')value=a.target==='bp'?1000:a.target==='ba'?160:50;
+   else{
+    const forecast=state.units.map(p=>p.id===u.id?{...p,x:a.x,y:a.y}:{...p});
+    const moved=forecast.find(p=>p.id===u.id),enemyGun=forecast.find(p=>p.id==='ba');
+    const danger=enemyGun?shots(forecast,enemyGun):[];
+    const exposed=danger.some(t=>t.target===u.id);
+    const pdist=bluePrincess?Math.max(Math.abs(a.x-bluePrincess.x),Math.abs(a.y-bluePrincess.y)):0;
+    if(u.type==='attacker'){
+     const nextShots=shots(forecast,moved);
+     value=5-pdist*.8+(nextShots.some(t=>t.target==='bp')?16:nextShots.some(t=>t.target==='ba')?8:nextShots.length?3:0)-(exposed?23:0);
+    }else if(u.type==='princess'){
+     value=(currentThreat?19:-8)-(exposed?40:0)+(blueAttacker?Math.max(Math.abs(a.x-blueAttacker.x),Math.abs(a.y-blueAttacker.y))*.2:0);
+    }else{
+     const dist=blueAttacker?Math.max(Math.abs(a.x-blueAttacker.x),Math.abs(a.y-blueAttacker.y)):0;
+     value=1-dist*.3-(exposed?5:0)+(currentThreat&&!danger.some(t=>t.target==='rp')?22:0);
+    }
+    // A small deterministic tie-breaker keeps restarts useful for learning.
+    value-=i*.001;
+   }
+   if(value>highest){highest=value;chosen=a;}
+  }
+  return chosen;
+ }
+ return {SIZE,LIMIT,initial,at,moves,shots,actions,apply,chooseAI};
+})();
+/* RULES-END */
+(() => {
+ const $=id=>document.getElementById(id);
+ let state=BattleRules.initial(),selected='ba',epoch=0,aiTimer=null,beamTimer=null,shotFx=null;
+ const TYPES={attacker:'Attacker',skipper:'Skipper',princess:'Princess',normie:'Normie'};
+ const ART_DATA={"normie":{"dims":[68.0,68.0],"bounds":[23.0,21.0,54.0,58.0],"clip":null,"svg":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='black' d='M32 4 54 13v16c0 15-8.8 25.8-22 31C18.8 54.8 10 44 10 29V13L32 4Zm0 8-14 5.7V29c0 10.2 5.3 18.1 14 22.3C40.7 47.1 46 39.2 46 29V17.7L32 12Z'/><circle cx='32' cy='29' r='7' fill='black'/></svg>"},"skipper":{"dims":[76.0,78.0],"bounds":[18.0,18.0,64.0,64.0],"clip":"50% 0,66% 28%,100% 22%,78% 50%,100% 78%,66% 72%,50% 100%,34% 72%,0 78%,22% 50%,0 22%,34% 28%","svg":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='black' d='m32 4 10 18 18 10-18 10-10 18-10-18L4 32l18-10L32 4Zm0 14-5 9-9 5 9 5 5 9 5-9 9-5-9-5-5-9Z'/><path fill='black' d='M8 12h16v6H8zM40 46h16v6H40z'/></svg>"},"princess":{"dims":[72.0,78.0],"bounds":[18.0,19.0,64.0,62.0],"clip":"50% 0,92% 28%,82% 82%,50% 100%,18% 82%,8% 28%","svg":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='black' d='M8 18 20 30l12-20 12 20 12-12-5 30H13L8 18Zm10 23h28l2-12-7 7-9-14-9 14-7-7 2 12Zm-4 12h36v7H14z'/></svg>"},"attacker":{"dims":[72.0,82.0],"bounds":[20.0,17.0,60.0,66.0],"clip":"50% 0,96% 48%,70% 43%,70% 100%,30% 100%,30% 43%,4% 48%","svg":"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='black' d='M30 4h4v39l8-8 4 4-14 14-14-14 4-4 8 8V4Z'/><path fill='black' d='M12 12c12 4 18 11 20 20-2 9-8 16-20 20l-3-5c9-3 14-8 17-15-3-7-8-12-17-15l3-5Zm40 0 3 5c-9 3-14 8-17 15 3 7 8 12 17 15l-3 5C40 48 34 41 32 32c2-9 8-16 20-20Z'/></svg>"}};
+ function art(u,suffix=''){
+  const a=ART_DATA[u.type],w=a.dims[0],h=a.dims[1],bx=(100-w)/2,by=(100-h)/2;
+  const id='piece-'+u.id+suffix,red=u.team==='red',ring=red?'#fca5a5':'#93c5fd',ink=red?'#fff1f2':'#eff6ff';
+  const colors=red?['#fb7185','#dc2626','#7f1d1d']:['#60a5fa','#2563eb','#1e3a8a'];
+  let body;
+  if(a.clip){const pts=a.clip.split(',').map(p=>p.trim().split(/\s+/).map(v=>parseFloat(v))).map(([x,y])=>(bx+x*w/100)+','+(by+y*h/100)).join(' ');body='<polygon points="'+pts+'"';}
+  else body='<ellipse cx="50" cy="50" rx="'+w/2+'" ry="'+h/2+'"';
+  body+=' fill="url(#'+id+')" stroke="'+ring+'" stroke-width="2"/>';
+  const [l,t,iw,ih]=a.bounds,cw=iw*w/100,ch=ih*h/100,scale=Math.min(cw,ch)/64;
+  const ix=bx+l*w/100+(cw-scale*64)/2,iy=by+t*h/100+(ch-scale*64)/2;
+  const icon=a.svg.replace(/^<svg[^>]+>|<\/svg>$/g,'').replace(/fill='black'/g,"fill='"+ink+"'");
+  const inside=body+'<g transform="translate('+ix+' '+iy+') scale('+scale+')" opacity=".94">'+icon+'</g>';
+  return '<svg class="piece" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'" x1="21%" y1="9%" x2="79%" y2="91%"><stop stop-color="'+colors[0]+'"/><stop offset=".48" stop-color="'+colors[1]+'"/><stop offset="1" stop-color="'+colors[2]+'"/></linearGradient></defs>'+(red&&u.type==='attacker'?'<g transform="rotate(180 50 50)">'+inside+'</g>':inside)+'</svg>';
+ }
+ function announce(title,body){$('messageTitle').textContent=title;$('messageText').textContent=body;}
+ function selectionText(){
+  const u=state.units.find(p=>p.id===selected);
+  if(!u){announce('Choose a blue piece','Tap a blue piece, then a highlighted square. Only the Attacker shoots.');return;}
+  if(u.type==='attacker'){
+   const n=BattleRules.shots(state.units,u).length;
+   announce('Attacker selected',n?'Tap a red outlined enemy to shoot, or a blue square to move.':'Move to line up a shot 2–3 squares away. A piece next to you blocks that direction.');
+  }else if(u.type==='skipper')announce('Skipper selected','Move 1 square in any direction, or jump exactly 2 squares horizontally or vertically.');
+  else announce('Princess selected','Move 1 square horizontally or vertically. Keep her safe from enemy shots.');
+ }
+ function drawBeam(){
+  if(!shotFx){$('beam').innerHTML='';return;}
+  const {from,to,team}=shotFx,color=team==='blue'?'#b6ddff':'#ffb29f';
+  const x1=from.x*100+50,y1=from.y*100+50,x2=to.x*100+50,y2=to.y*100+50;
+  $('beam').innerHTML='<line class="glow" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'"/><line class="line" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'"/><circle cx="'+x2+'" cy="'+y2+'" r="24" fill="none" stroke="'+color+'" stroke-width="2"/>';
+ }
+ function render(){
+  const busy=state.turn==='red'&&!state.ended;
+  const u=state.units.find(p=>p.id===selected),legal=busy||state.ended?[]:BattleRules.moves(state.units,u),targets=busy||state.ended?[]:BattleRules.shots(state.units,u);
+  const focus=document.activeElement?.dataset?.cell;
+  let out='';
+  for(let y=0;y<6;y++)for(let x=0;x<6;x++){
+   const p=BattleRules.at(state.units,x,y),move=legal.some(t=>t.x===x&&t.y===y),target=targets.some(t=>t.x===x&&t.y===y),sel=p?.id===selected;
+   const last=state.last?.to?.x===x&&state.last?.to?.y===y;
+   const coordinate=String.fromCharCode(65+x)+(y+1);
+   const cls=['tile',move?'available':'',target?'target':'',sel&&!busy&&!state.ended?'selected':'',p?.type==='princess'?'goal':'',last?(state.last.team==='blue'?'last-move':'enemy-action'):''].filter(Boolean).join(' ');
+   const label=(p?(p.team==='blue'?'Blue ':'Red ')+TYPES[p.type]:'Empty square')+', '+coordinate+(sel?', selected':'')+(move?', move here':'')+(target?', shoot target':'');
+   out+='<button type="button" role="gridcell" class="'+cls+'" data-cell="'+(y*6+x)+'" aria-rowindex="'+(y+1)+'" aria-colindex="'+(x+1)+'" aria-label="'+label+'"'+(busy||state.ended?' disabled':'')+'>'+(p?art(p):'<span class="coordinate">'+coordinate+'</span>')+'</button>';
+  }
+  $('board').innerHTML=out;
+  if(focus!==undefined&&!busy&&!state.ended)$('board').querySelector('[data-cell="'+focus+'"]')?.focus({preventScroll:true});
+  $('boardWrap').classList.toggle('busy',busy);
+  $('turnDot').classList.toggle('red',busy);
+  $('turnText').textContent=state.ended?'Demo complete':busy?'Practice AI · Red':'Your turn · Blue';
+  $('count').textContent='MOVE '+state.moves+' / '+BattleRules.LIMIT;
+  $('hold').disabled=busy||!!state.ended;
+  $('results').hidden=!state.ended;
+  if(state.ended)showResult();
+ }
+ function showResult(){
+  const endings={
+   won:['You made the shot!','The red Princess is down. You won this small skirmish in '+state.moves+' '+(state.moves===1?'move.':'moves.')],
+   'princess-lost':['Your Princess was hit','The red Attacker found a clear line. Try using another piece to block its shots.'],
+   'attacker-lost':['Your Attacker was hit','Only your Attacker can fire in this small demo. Restart and keep it out of enemy firing lines.'],
+   limit:['Demo complete','You reached the 12-move limit. Try again and line up a clear shot at the red Princess.']
+  };
+  const [title,body]=endings[state.ended];
+  $('resultTitle').textContent=title;$('resultText').textContent=body;
+  $('resultIcon').innerHTML=art({id:'result',team:state.ended==='won'?'blue':'red',type:'princess'});
+  announce(title,body);
+ }
+ function effects(){
+  if(state.last?.kind!=='shot')return;
+  shotFx={...state.last};drawBeam();
+  if(beamTimer)clearTimeout(beamTimer);
+  const e=epoch;beamTimer=setTimeout(()=>{if(e!==epoch)return;shotFx=null;drawBeam();},520);
+ }
+ function beginEnemy(){
+  if(state.ended)return;
+  announce('Red is choosing a move','Watch the red Attacker’s line of fire.');
+  const e=epoch;aiTimer=setTimeout(()=>{
+   aiTimer=null;if(e!==epoch||state.ended||state.turn!=='red')return;
+   if(document.hidden)return;
+   BattleRules.apply(state,BattleRules.chooseAI(state));
+   if(!state.units.some(u=>u.id===selected))selected=null;
+   render();effects();
+   if(state.ended){$('playAgain').focus({preventScroll:true});return;}
+   const action=state.last;
+   if(action.kind==='shot')announce('Red fired at your '+TYPES[action.victim.type], 'Your turn. Select a blue piece to plan the next move.');
+   else selectionText();
+  },580);
+ }
+ function play(action){
+  if(state.turn!=='blue'||state.ended)return;
+  if(!BattleRules.apply(state,action))return;
+  render();effects();
+  if(state.ended){$('playAgain').focus({preventScroll:true});return;}
+  beginEnemy();
+ }
+ $('board').addEventListener('click',event=>{
+  const b=event.target.closest('[data-cell]');if(!b||state.turn!=='blue'||state.ended)return;
+  const cell=Number(b.dataset.cell),x=cell%6,y=Math.floor(cell/6);if(!Number.isInteger(cell)||cell<0||cell>35)return;
+  const p=BattleRules.at(state.units,x,y),u=state.units.find(p=>p.id===selected);
+  if(p?.team==='blue'){selected=p.id;render();selectionText();return;}
+  const shot=BattleRules.shots(state.units,u).find(t=>t.x===x&&t.y===y);
+  if(shot){play(shot);return;}
+  const move=BattleRules.moves(state.units,u).find(t=>t.x===x&&t.y===y);
+  if(move){play(move);return;}
+  if(p?.team==='red')announce('Enemy '+TYPES[p.type],p.type==='attacker'?'Its shots reach 2–3 squares in a clear straight or diagonal line. Pieces next to it block the line.':'Select your Attacker and line up a clear shot. Moving onto an enemy does not attack.');
+  else selectionText();
+ });
+ function restart(){
+  epoch++;if(aiTimer)clearTimeout(aiTimer);if(beamTimer)clearTimeout(beamTimer);aiTimer=beamTimer=null;shotFx=null;
+  state=BattleRules.initial();selected='ba';render();drawBeam();selectionText();
+ }
+ $('restart').addEventListener('click',restart);$('playAgain').addEventListener('click',restart);
+ $('hold').addEventListener('click',()=>play({kind:'hold'}));
+ $('hint').addEventListener('click',()=>{
+  $('rules').open=true;
+  announce('Two taps to make a move','Choose a blue piece, then a glowing square. The Attacker can shoot red outlined enemies instead of moving.');
+  $('rules').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+ });
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(aiTimer)clearTimeout(aiTimer);aiTimer=null;}
+  else if(state.turn==='red'&&!state.ended&&!aiTimer)beginEnemy();
+ });
+ window.addEventListener('pagehide',()=>{epoch++;if(aiTimer)clearTimeout(aiTimer);if(beamTimer)clearTimeout(beamTimer);aiTimer=beamTimer=null;shotFx=null;drawBeam();});
+ window.addEventListener('pageshow',()=>{if(state.turn==='red'&&!state.ended&&!aiTimer)beginEnemy();});
+ $('ruleAttacker').innerHTML=art({id:'help-a',team:'blue',type:'attacker'});
+ $('ruleSkipper').innerHTML=art({id:'help-s',team:'blue',type:'skipper'});
+ $('rulePrincess').innerHTML=art({id:'help-p',team:'blue',type:'princess'});
+ restart();
+})();
+</script>
+</body>
+</html>
